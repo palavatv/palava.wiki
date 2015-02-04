@@ -13,16 +13,16 @@
 
 Ein paar Beispiele wie man die API am Ende nutzt
 
-  local = new palava.LocalPeer(status)
-  local.addStream('video', media.createStream({audio: true, video: true})) # -> palava.Stream
-  local.addStream('video2', {audio: true, video: true}) # -> palava.Stream
+    local = new palava.LocalPeer(status)
+    local.addStream('video', media.createStream({audio: true, video: true})) # -> palava.Stream
+    local.addStream('video2', {audio: true, video: true}) # -> palava.Stream
 
-  local.addDataChannel('chat') # -> palava.DataChannel
+    local.addDataChannel('chat') # -> palava.DataChannel
 
-  room = new palava.Room(name, 'wss://machine.palava.tv', local, {stun: '', turn: ''})
-  room.join() # -> Promise
+    room = new palava.Room(name, 'wss://machine.palava.tv', local, {stun: '', turn: ''})
+    room.join() # -> Promise
 
-  room.on 'new_peer', (peer) ->
+    room.on 'new_peer', (peer) ->
     remote.addDeferredStream('screen', stream)
 
     peer.on 'new_stream', (stream) ->
